@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgentLint — an agentic website that audits agentic websites</title>
+    <meta
+      name="description"
+      content="AgentLint runs in your browser, loads a published agent network, and checks another agentic website against the Worldwide Agentic Web MVP profile."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f5c'/%3E%3Cpath d='M9 10l7 7-7 7M18 24h6' stroke='%23fbfaf7' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">›_</span>
+          <span class="brand-name">AgentLint</span>
+        </a>
+        <p class="brand-line">An agentic website that audits other agentic websites.</p>
+        <nav class="top-links">
+          <span class="badge" id="spec-badge">MVP profile 0.2</span>
+          <a id="repo-link" href="https://github.com/gsid616-sketch/agentlint" target="_blank" rel="noreferrer">Source</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="chat" aria-label="AgentLint agents">
+        <div class="chat-head">
+          <div>
+            <h1>Ask for a URL. Get a conformance report.</h1>
+            <p class="lede">
+              The agents run in this tab. They read the site's public
+              <code>agent-manifest.json</code> and network file, then check the parts a conforming agentic website
+              needs. Nothing is installed and no server sits in the middle.
+            </p>
+          </div>
+          <div class="run-state" id="run-state" data-state="idle">
+            <span class="dot"></span><span id="status">Ready</span>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <article class="msg msg-agent">
+            <header><span class="who">desk</span><span class="tag">front agent</span></header>
+            <div class="body">
+              <p>
+                Hello. I am the front desk of <strong>AgentLint</strong>. Send me the address of an agentic website,
+                or of one of its published networks, and my auditor will check it here in your browser.
+              </p>
+              <p>
+                A pass means another browser can read that site's published files and run its graph. It does not mean
+                the publisher is trustworthy.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="suggestions" id="suggestions" aria-label="Example requests"></div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="sr-only" for="prompt">Your request</label>
+          <input
+            id="prompt"
+            name="prompt"
+            type="text"
+            placeholder="Audit https://example.com/agents/transit"
+            autocomplete="off"
+          />
+          <button id="send" type="submit">Send</button>
+        </form>
+        <p class="fine">
+          A denial of a peer origin is final for this session. Use the consent panel to change a decision.
+        </p>
+      </section>
+
+      <aside class="panels" aria-label="Runtime details">
+        <section class="panel" id="report-panel">
+          <h2>What the browser saw</h2>
+          <div id="report" class="report">
+            <p class="empty">
+              No report yet. Run an audit. Every check here comes from a real request made by this tab.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Trace</h2>
+          <p class="hint">Agents, peer contacts and actions, in order.</p>
+          <ol id="trace" class="trace"></ol>
+        </section>
+
+        <section class="panel">
+          <h2>AI model settings</h2>
+          <p class="hint">
+            The site works with no key: it runs a small scripted router. Add an OpenAI-compatible router for open
+            questions. Your key stays in this browser and goes only to that router.
+          </p>
+          <form id="settings-form" class="settings">
+            <label>
+              Router base URL
+              <input id="router-url" type="url" spellcheck="false" placeholder="https://api.otari.ai/api/v1" />
+            </label>
+            <label>
+              Model
+              <input id="router-model" type="text" spellcheck="false" placeholder="alibaba/qwen3.8-flash" />
+            </label>
+            <label>
+              API key
+              <input id="router-key" type="password" spellcheck="false" placeholder="paste your key" />
+            </label>
+            <div class="row">
+              <button id="save-settings" type="submit">Use this router</button>
+              <button id="clear-settings" type="button" class="ghost">Delete saved settings</button>
+            </div>
+            <p class="router-state" id="router-state">Active router: demo router (scripted, no key)</p>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Consent</h2>
+          <p class="hint">Decisions for this session. Third-party contact always asks first.</p>
+          <ul id="consent-list" class="consent-list"><li class="empty">No third-party contact yet.</li></ul>
+          <button id="clear-consent" type="button" class="ghost">Forget all decisions</button>
+        </section>
+
+        <section class="panel about">
+          <h2>What it checks</h2>
+          <ol class="checks-list">
+            <li>A public <code>agent-manifest.json</code> with names, <code>front_man</code> and <code>hocon</code>.</li>
+            <li>Cross-origin reads, proven by this browser.</li>
+            <li>An exact network name match, or a clean refusal.</li>
+            <li>A public, resolved network definition.</li>
+            <li>Agents with descriptions and targets that resolve.</li>
+            <li>A published front agent.</li>
+            <li>Every agent reachable, with no cycles.</li>
+            <li>Peer links that obey the publisher's policy.</li>
+            <li>Optional <code>links.json</code> and A2A card.</li>
+          </ol>
+          <p class="fine">
+            Missing optional files are warnings, not failures. A fail on a required file makes the verdict "not
+            conforming".
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="wrap foot">
+      <p>
+        AgentLint is open source under the MIT licence. The peer site in <code>peer/</code> is sample data. Built for the
+        Cognizant Open Agentic Web Challenge.
+      </p>
+    </footer>
+
+    <dialog id="consent-dialog" class="consent-dialog">
+      <form method="dialog">
+        <h2>Contact another origin?</h2>
+        <p>
+          An agent wants to contact <strong id="consent-origin">—</strong>. It will read that origin's public agent
+          files, or run its published network in this browser, only if you allow it here.
+        </p>
+        <p class="purpose" id="consent-purpose"></p>
+        <div class="row">
+          <button value="deny" class="ghost" id="consent-deny">Deny</button>
+          <button value="allow" id="consent-allow">Allow for this session</button>
+        </div>
+        <p class="fine">
+          Your API key and private context are not sent to this origin. A denial is remembered for this session.
+        </p>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
