@@ -260,7 +260,7 @@ test('a write action needs the visitor to confirm it', async () => {
   });
 
   const result = await runtime.run({ network, frontMan: 'desk', input: 'order a pizza', baseUrl: 'https://site.example/' });
-  assert.match(result.did ? result.answer : result.answer, /did not confirm/);
+  assert.match(result.answer, /did not confirm/);
   assert.ok(result.trace.some((event) => event.type === 'blocked' && event.reason === 'no-confirmation'));
 });
 
