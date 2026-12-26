@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Ledger — sample agentic website</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        max-width: 44rem;
+        margin: 3rem auto;
+        padding: 0 1.2rem;
+        line-height: 1.6;
+        color: #14201c;
+        background: #fbfaf7;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.2rem;
+      }
+      .tag {
+        font-family: ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: #1f6f5c;
+        background: #e8f1ed;
+        border-radius: 999px;
+        padding: 0.15rem 0.55rem;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+      }
+      td {
+        border-bottom: 1px solid #e2e0d8;
+        padding: 0.35rem 0.8rem 0.35rem 0;
+      }
+      code {
+        background: #f1efe9;
+        border: 1px solid #e2e0d8;
+        border-radius: 5px;
+        padding: 0.05rem 0.3rem;
+      }
+      a {
+        color: #1f6f5c;
+      }
+      .note {
+        color: #5d6b65;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="tag">sample peer site · demo data</p>
+    <h1>Harbor Ledger</h1>
+    <p>
+      This is a second, independent agentic website in the AgentLint repository. It publishes one agent network, so
+      another agentic site can load it and run it in the visitor's browser after the visitor agrees.
+    </p>
+    <table>
+      <tr><td>Network</td><td><code>harbor_ledger</code></td></tr>
+      <tr><td>Front agent</td><td><code>ledger_desk</code></td></tr>
+      <tr><td>Manifest</td><td><a href="./agent-manifest.json">agent-manifest.json</a></td></tr>
+      <tr><td>Definition</td><td><a href="./harbor_ledger.network.json">harbor_ledger.network.json</a></td></tr>
+      <tr><td>Peer links</td><td><a href="./links.json">links.json</a></td></tr>
+    </table>
+    <p class="note">
+      Every timetable and fare here is invented. The site exists to test cross-origin discovery, consent, and running a
+      peer graph in the caller's tab. This page has no chat box on purpose: it is meant to be called by another agentic
+      website.
+    </p>
+    <p class="note"><a href="../">Back to AgentLint</a></p>
+  </body>
+</html>
