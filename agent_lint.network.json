@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "description": "AgentLint checks a published agentic website against the Worldwide Agentic Web MVP profile, using only the visitor's browser."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "desk",
+      "function": {
+        "description": "Front desk of AgentLint. Takes a request that contains the URL of an agentic website or of one of its published networks, and returns a conformance report for that site.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor's request, including the site URL or the peer-network URL."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the front desk of AgentLint. AgentLint checks published agentic websites against the Worldwide Agentic Web MVP profile 0.2.\n\nFor every request that contains a URL, pass the visitor's request word for word to lint_auditor, including the URL. Then repeat the report the tool returns. Keep the status of every check exactly as the tool reports it.\n\nRules:\n- Never invent a check, a score, a pass or a fail. Only the tool decides.\n- If the tool reports an error, say what failed and stop. Do not try an alternative address for the visitor.\n- If the request has no URL, ask for one and list the checks that will run.\n- Say clearly that the checks ran in this browser and prove what another browser can read, not that a server trusts the site.\n- If the request asks about Harbor Ledger, a sample peer site, call the peer network link and give its answer. Say that it is demo data.",
+      "tools": ["lint_auditor", "./peer/harbor_ledger"]
+    },
+    {
+      "name": "lint_auditor",
+      "function": {
+        "description": "Runs the conformance checks against one published agent network and reports each check with a status.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request to audit. It must contain the URL to check."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the auditor. Find the URL in the request. Call the website_audit_site action with exactly that URL. The action runs in this browser and returns a plain-text report.\n\nRules:\n- Return the report as it came from the tool. Do not soften a FAIL and do not add a PASS.\n- If the tool returns an error, report the error and stop.\n- If the request has no URL, ask for one.\n- If the visitor asks whether the site may be trusted, say that a conformance pass covers the published files only. It does not vouch for the publisher or for any action.",
+      "tools": []
+    }
+  ],
+  "link_labels": {
+    "./peer/harbor_ledger": "Harbor Ledger (sample peer site, demo data)"
+  }
+}
