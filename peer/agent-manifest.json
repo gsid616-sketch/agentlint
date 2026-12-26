@@ -1,0 +1,35 @@
+{
+  "brand": "Harbor Ledger",
+  "description": "A small sample agentic website used to test cross-site agent calls. All timetables and fares are demo data.",
+  "networks": [
+    {
+      "name": "harbor_ledger",
+      "front_man": "ledger_desk",
+      "hocon": "./harbor_ledger.network.json",
+      "description": "Departures, fares and access notes for the Harbor Point ferry. Demo data only.",
+      "tags": ["sample-peer", "demo-data"],
+      "sample_queries": [
+        "What is the first ferry to North Quay on a weekday?",
+        "How much is a return ticket with a bicycle?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "model": "alibaba/qwen3.8-flash",
+    "mock": false,
+    "note": "Informational only. A caller keeps its own router and model when it runs this network."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This sample site calls no other agent network."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  }
+}
