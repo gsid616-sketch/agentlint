@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "agent_lint": {
+      "harbor_ledger": "./peer/harbor_ledger"
+    }
+  }
+}
