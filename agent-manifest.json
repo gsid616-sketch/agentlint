@@ -1,0 +1,69 @@
+{
+  "brand": "AgentLint",
+  "description": "An agentic website that audits other agentic websites against the Worldwide Agentic Web MVP profile, in the visitor's browser.",
+  "networks": [
+    {
+      "name": "agent_lint",
+      "front_man": "desk",
+      "hocon": "./agent_lint.network.json",
+      "description": "Give AgentLint a URL. Its agents fetch that site's manifest and network, check eleven things a conforming agentic website needs, and report each check with a pass, a fail or a warning.",
+      "tags": ["conformance", "audit", "discovery", "consent", "developer-tools"],
+      "sample_queries": [
+        "Audit ./peer/harbor_ledger",
+        "Check whether my site's manifest and network are ready for the challenge",
+        "What do you check before you say a site is conforming?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "model": "alibaba/qwen3.8-flash",
+    "mock": false,
+    "note": "A hint for visitors. The visitor's own router and key take precedence, and they are never sent to this site or to a peer."
+  },
+  "demo_router": {
+    "available": true,
+    "label": "Demo router (scripted, no key)",
+    "note": "The site ships a deterministic script so every check works with no key and no network for inference. Add a router and a key in AI model settings for open questions."
+  },
+  "allowed_peers": ["*"],
+  "peer_policy": {
+    "mode": "open-for-audit",
+    "deny_origins": [],
+    "note": "An audit tool must reach the address the visitor names, so any origin is allowed. Each third-party contact still needs the visitor's consent, and private context is never forwarded."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./app.js",
+    "agentTools": ["audit_site"],
+    "note": "audit_site reads public files only. It is a read action: it runs with no confirmation and changes nothing."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "browser_mock": false
+  },
+  "theme": {
+    "primary": "#1f6f5c"
+  },
+  "linking": {
+    "protocol": "agentlint-link/v1",
+    "exports": [
+      {
+        "network": "agent_lint",
+        "front_man": "desk",
+        "aliases": ["agent_lint", "agentlint"],
+        "url": "."
+      }
+    ],
+    "imports": [
+      {
+        "alias": "harbor_ledger",
+        "url": "./peer/harbor_ledger",
+        "note": "A small demo peer site in this repository. Its own origin publishes it; this site only links to it."
+      }
+    ]
+  }
+}
